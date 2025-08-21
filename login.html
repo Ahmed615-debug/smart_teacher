@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+      body {
+  background: linear-gradient(
+
+    #9333ea 70%,       /* بنفسجي */
+    #6366f1 100%       /* أزرق */
+  );
+}
+
+    input:focus {
+      transform: scale(1.02);
+      transition: 0.2s ease;
+      box-shadow: 0 0 12px rgba(99,102,241,0.4);
+    }
+
+    .error {
+      border-color: red !important;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.5) !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      color: #333;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      font-size: 16px;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: slideDown 0.5s forwards;
+      z-index: 999;
+    }
+    @keyframes slideDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen font-sans">
+
+  <div class="glass bg-white shadow-2xl rounded-3xl p-10 w-full max-w-3xl">
+
+    <!-- اللوجو -->
+    <div class="flex justify-center mb-6">
+      <img src="https://i.postimg.cc/7L0S9WxF/Chat-GPT-Image-Aug-21-2025-01-04-37-PM.png" 
+           alt="Logo" class="h-24">
+    </div>
+
+    <!-- العنوان -->
+    <h2 class="text-4xl font-extrabold text-center text-[#000000] mb-10">
+      ✨تسجيل الدخول✨
+    </h2>
+
+    <!-- الفورم -->
+    <form id="loginForm" class="grid grid-cols-1 gap-6">
+
+      <!-- رقم الهاتف -->
+      <div class="relative w-full">
+        <label class="block text-gray-700 mb-2">البريد الالكتروني او رقم الهاتف</label>
+        <input type="text" id="phone" placeholder="ادخل البريد الالكتروني او رقم الهاتف"
+          class="inputField w-full border border-gray-300 rounded-xl px-10 py-3">
+        <i class="fa-solid fa-phone absolute left-3 top-[44px] text-gray-400"></i>
+      </div>
+
+      <!-- كلمة المرور -->
+      <div class="relative w-full">
+        <label class="block text-gray-700 mb-2">كلمة المرور</label>
+        <input type="password" id="password" placeholder="أدخل كلمة المرور"
+          class="inputField w-full border border-gray-300 rounded-xl px-10 py-3">
+        <i class="fa-solid fa-lock absolute left-3 top-[44px] text-gray-400"></i>
+      </div>
+
+    </form>
+
+    <!-- زر الدخول -->
+    <div class="mt-10 text-center">
+      <button id="loginBtn" 
+        class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-8 py-3 rounded-xl text-lg font-bold shadow-xl transition duration-300 transform hover:-translate-y-1">
+        دخول
+      </button>
+    </div>
+
+    <!-- رابط نسيت كلمة المرور -->
+    <div class="text-center mt-4">
+      <a href="#" class="text-[#9333ea] font-semibold hover:underline">
+        نسيت كلمة المرور؟
+      </a>
+    </div>
+
+    <!-- رابط للتسجيل -->
+    <p class="text-center text-gray-600 mt-6">
+      ليس لديك حساب؟ 
+      <a href="Signinpage.html" class="text-[#9333ea] font-semibold hover:underline">إنشاء حساب</a>
+    </p>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+  const loginBtn = document.getElementById('loginBtn');
+  const toast = document.getElementById('toast');
+  const inputs = document.querySelectorAll('.inputField');
+
+  function showToast(msg, color="bg-green-500 text-white") {
+    toast.textContent = msg;
+    toast.className = toast ${color};
+    toast.classList.remove("hidden");
+    setTimeout(()=> toast.classList.add("hidden"), 3000);
+  }
+
+  loginBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    // تحقق من أن الحقول مش فاضية
+    inputs.forEach(input=>{
+      if(!input.value.trim()){
+        input.classList.add("error");
+        valid = false;
+      } else {
+        input.classList.remove("error");
+      }
+    });
+
+    if(!valid){
+      showToast("⚠ يرجى ملء جميع الحقول", "bg-red-500 text-white");
+      return;
+    }
+
+    // لو كل الحقول مليانة يدخل على الصفحة
+    showToast("✅ تسجيل الدخول ناجح!");
+    setTimeout(()=> {
+      window.location.href = "home.html";
+    }, 1500);
+  });
+</script>
+
+
+</body>
+</html>
